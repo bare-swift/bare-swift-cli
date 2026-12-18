@@ -19,7 +19,7 @@ let package = Package(
             dependencies: [
                 .product(name: "ArgumentParser", package: "swift-argument-parser")
             ],
-            resources: [.copy("Resources")]
+            resources: [.copy("Resources/templates")]
         ),
         .testTarget(
             name: "BareSwiftCLITests",
