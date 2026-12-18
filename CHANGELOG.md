@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [0.1.0] - Unreleased
+## [0.1.0] - 2026-12-18
 
 First tagged release. The CLI has been used to scaffold and publish all 49 bare-swift packages since May 2026.
 
