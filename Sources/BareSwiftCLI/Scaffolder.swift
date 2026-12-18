@@ -75,7 +75,11 @@ struct Scaffolder {
     }
 
     private func loadResource(_ name: String) throws -> String {
-        guard let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "templates") else {
+        // Package.swift copies `Resources/templates` itself, so `templates/` sits at the
+        // bundle's resource root under both the flat bundle Linux SwiftPM builds and the
+        // standard macOS bundle Swift 6.4 builds (`Contents/Resources/templates`).
+        let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "templates")
+        guard let url else {
             throw ScaffolderError.templateNotFound(name)
         }
         return try String(contentsOf: url, encoding: .utf8)
