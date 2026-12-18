@@ -75,7 +75,14 @@ struct Scaffolder {
     }
 
     private func loadResource(_ name: String) throws -> String {
-        guard let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "templates") else {
+        // `.copy("Resources")` keeps the `Resources/` folder inside the bundle.
+        // Older SwiftPM builds on macOS produced a flat bundle, where Foundation
+        // treats that folder as the bundle's resource directory, so `templates/`
+        // resolved directly. Swift 6.4 builds a standard bundle on macOS, which
+        // puts the folder at `Contents/Resources/Resources/templates`. Try both.
+        let url = Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "templates")
+            ?? Bundle.module.url(forResource: name, withExtension: nil, subdirectory: "Resources/templates")
+        guard let url else {
             throw ScaffolderError.templateNotFound(name)
         }
         return try String(contentsOf: url, encoding: .utf8)
