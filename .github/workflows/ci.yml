@@ -12,14 +12,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { os: macos-15,    swift: "6.0", install-swift: false }
-          - { os: ubuntu-22.04, swift: "6.0", install-swift: true }
-          - { os: ubuntu-24.04, swift: "6.0", install-swift: true }
+          # Swift 6.4 floor (bare-swift RFC-0044). GA macOS images don't ship
+          # Xcode 27 yet, so macOS installs the swift.org toolchain too.
+          - { os: macos-26,     swift: "6.4" }
+          - { os: ubuntu-22.04, swift: "6.4" }
+          - { os: ubuntu-24.04, swift: "6.4" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Swift
-        if: ${{ matrix.install-swift }}
         uses: SwiftyLab/setup-swift@latest
         with:
           swift-version: ${{ matrix.swift }}
